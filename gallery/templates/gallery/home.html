@@ -1,0 +1,78 @@
+{% extends 'gallery/base.html' %}
+{% load static %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+<div class="hero position-relative overflow-hidden">
+    <!-- Full-width banner image -->
+    <img src="{% static 'images/Home-Banner-V4.png' %}" 
+         class="hero-image w-100" 
+         alt="Ashlyn's Art Portfolio Banner">
+
+    <!-- Centered Home-Banner-Text + Button -->
+    <div class="hero-text position-absolute top-50 start-50 translate-middle text-center w-100 px-4">
+        <div class="container">
+
+            <img src="{% static 'images/Home-Banner-Text-CROPPED.png' %}" 
+                 class="home-banner-text" 
+                 alt="Ashlyn's Portfolio">
+
+            <a href="{% url 'gallery' %}" 
+               class="btn btn-custom btn-lg mt-4">
+                Browse Gallery
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    
+    <img src="{% static 'images/Featured-Work-Text.png' %}" 
+         class="featured-work-image mb-4" 
+         alt="Featured Work">
+
+    <div class="row">
+        {% for item in featured %}
+        <div class="col-md-4 px-4 mb-6">
+
+            <!-- Image -->
+            <a href="{% url 'item_detail' item.pk %}" class="gallery-image">
+                <img src="{{ item.image.url }}" class="img-fluid mb-3" alt="{{ item.title }}">
+            </a>
+
+            <!-- Card -->
+            <div class="card h-100 gallery-card">
+                <div class="card-body">
+
+                    <span class="badge bg-{{ item.category|slice:":1" }}">
+                        {{ item.get_category_display }}
+                    </span>
+
+                    <h5 class="card-title mt-2 mb-0">
+                        {{ item.title }}
+                    </h5>
+
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+
+                        <p class="card-text text-muted mb-0">
+                            {{ item.date_created }}
+                        </p>
+
+                        <a href="{% url 'item_detail' item.pk %}"
+                           class="btn btn-sm view-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

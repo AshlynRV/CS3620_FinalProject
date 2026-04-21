@@ -1,0 +1,121 @@
+{% extends 'gallery/base.html' %}
+{% load static %}
+
+{% block title %}Contact{% endblock %}
+
+{% block body_class %}contact-page{% endblock %}
+
+{% block content %}
+
+<style>
+/* ===== BACKGROUND (unique contact image) ===== */
+body.contact-page {
+    background-image: url("{% static 'images/Contact-BG1.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* overlay */
+body.contact-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    z-index: -1;
+}
+
+/* FORCE FONT */
+.contact-page,
+.contact-page * {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: white;
+}
+
+/* TITLE */
+.contact-title {
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* FORM BOX (MATCH PRINT REQUEST) */
+.contact-form-box {
+    background-color: rgba(155, 144, 135, 0.95);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* INPUT FIELDS */
+.contact-form-box input,
+.contact-form-box textarea,
+.contact-form-box select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: Georgia, 'Times New Roman', serif;
+
+    color: black !important;
+}
+
+
+.contact-form-box input::placeholder,
+.contact-form-box textarea::placeholder {
+    color: #666 !important;
+}
+
+/* BUTTON (MATCH PRINT REQUEST STYLE) */
+.contact-submit-btn {
+    background-color: #7f746b;
+    color: white;
+    border: none;
+    padding: 0.9rem;
+    width: 100%;
+    font-size: 1.1rem;
+    transition: 0.2s ease;
+}
+
+.contact-submit-btn:hover {
+    background-color: #8a8076;
+}
+
+
+.contact-submit-btn:active {
+    transform: scale(0.98);
+}
+</style>
+
+<div class="container my-5">
+
+    <h1 class="contact-title">Get in Touch</h1>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="contact-form-box">
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+
+                    <button type="submit" class="contact-submit-btn">
+                        Send Message
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

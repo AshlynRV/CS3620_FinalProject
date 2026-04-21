@@ -1,0 +1,69 @@
+{% extends 'gallery/base.html' %}
+{% load static %}
+
+{% block body_class %}about-page{% endblock %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<style>
+.about-banner {
+    display: block;
+    width: 100vw;
+    max-width: 1800px;
+    height: auto;
+    margin: 2rem auto 1rem auto;
+}
+
+/* TEXT BOX */
+.about-text {
+    width: 90vw;
+    max-width: 1400px;
+    margin: 5rem auto 4rem auto;   /* MORE space above */
+    padding: 3rem 2.5rem;
+
+    background-color: #9b9087;     /* your requested color */
+    border-radius: 12px;
+
+    color: white;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    text-align: center;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+</style>
+
+<!-- BANNER -->
+<img src="{% static 'images/FullAboutMeBanner.png' %}"
+     class="about-banner"
+     alt="About Me Banner">
+
+<!-- ABOUT TEXT BOX -->
+<div class="about-text">
+    <p>
+        I am 22 years old and I’ve always loved drawing and creating art. As a kid I remember painting and coloring all the time.
+        Now days I spend most of my time drawing, as I find it to be the easiest way to draw in my free time.
+        I have a busy schedule, so I love how easy it is to bring my pencils and sketchbook to work or school so I can draw in my free time.
+        
+    </p>
+
+    <p>
+        My dad has always loved photography, so naturally he eventually got me into that as well.
+        I first branched into film photography in high school, and I’ve loved exploring the slower,
+        more intentional process it brings to taking photos. You really have to make every shot count. 
+        Since then, I’ve continued taking a mix of both film and digital photos.
+    </p>
+
+    <p>
+        Outside of art, I enjoy reading, spending time with family, hiking, riding my motorcycle, and traveling.
+        I’m especially drawn to fantasy worlds (as you may see in some of my drawings), with a particular love for <em>The Lord of the Rings</em>.
+        I tend to draw whatever I am interested in at the moment, and to photograph wherever I happen to be.
+        I hope you see something in my gallery that you enjoy!
+    </p>
+
+</div>
+
+{% endblock %}

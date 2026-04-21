@@ -1,0 +1,10 @@
+{% extends 'gallery/base.html' %}
+{% block title %}Thank You{% endblock %}
+
+{% block content %}
+<div class="container my-5 text-center">
+    <h1 class="display-5">Thank You!</h1>
+    <p class="lead">Your message has been received. I'll get back to you soon.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary btn-lg">Return Home</a>
+</div>
+{% endblock %}

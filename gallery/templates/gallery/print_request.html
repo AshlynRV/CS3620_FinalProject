@@ -1,0 +1,145 @@
+{% extends 'gallery/base.html' %}
+{% load static %}
+
+{% block title %}Print Request — {{ item.title }}{% endblock %}
+
+{% block body_class %}print-request-page{% endblock %}
+
+{% block content %}
+
+<style>
+/* PAGE BACKGROUND */
+body.print-request-page {
+    background-image: url("{% static 'images/Print-BG4.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+body.print-request-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    z-index: -1;
+}
+
+/* FORCE CONSISTENT FONT SITEWIDE */
+.print-request-page,
+.print-request-page * {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: white;
+}
+
+/* PAGE TITLE */
+.print-title {
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* FORM CONTAINER */
+.print-form-box {
+    background-color: rgba(155, 144, 135, 0.95); /* your theme color */
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* INPUT FIELDS */
+.print-form-box input,
+.print-form-box textarea,
+.print-form-box select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 6px;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* SUBMIT BUTTON (matches Browse Gallery button style) */
+.print-submit-btn {
+    background-color: #7f746b;
+    color: white;
+    border: none;
+    padding: 0.9rem;
+    width: 100%;
+    font-size: 1.1rem;
+    transition: 0.2s ease;
+}
+
+.print-submit-btn:hover {
+    background-color: #8a8076;
+    color: white;
+}
+
+/* CANCEL BUTTON */
+.print-cancel-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    padding: 0.7rem;
+    border: 1px solid white;
+    color: white;
+    text-decoration: none;
+}
+
+.print-cancel-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+
+
+/* FORCE INPUT TEXT TO BE READABLE */
+.print-form-box input,
+.print-form-box textarea,
+.print-form-box select {
+    color: black !important;
+}
+
+
+.print-form-box input::placeholder,
+.print-form-box textarea::placeholder {
+    color: #666 !important;
+}
+</style>
+
+<div class="container my-5">
+
+    <h1 class="print-title">Request a Print</h1>
+
+    <p class="text-center mb-4">
+        For: <strong>{{ item.title }}</strong>
+    </p>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="print-form-box">
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+
+                    <button type="submit" class="print-submit-btn">
+                        Submit Print Request
+                    </button>
+                </form>
+
+                <a href="{% url 'item_detail' item.pk %}" class="print-cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
